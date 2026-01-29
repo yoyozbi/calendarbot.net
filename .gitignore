@@ -468,7 +468,8 @@ out/
 
 # JIRA plugin
 atlassian-ide-plugin.xml
-
+# Appsettings
+appsettings.json
 # Cursive Clojure plugin
 .idea/replstate.xml
 

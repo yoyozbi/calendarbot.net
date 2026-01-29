@@ -1,13 +1,12 @@
 ﻿using Calendarbot.Core;
+using Calendarbot.Data.Extensions;
 using Calendarbot.Discord.Services;
 using Calendarbot.Discord.Services.Commands;
-using Discord;
-using Discord.WebSocket;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Serilog;
 
 namespace Calendarbot.Discord;
@@ -16,7 +15,7 @@ internal class Program
 {
     public static async Task Main(string[] args)
     {
-        var host = CreateHostBuilder(args);
+        var host = CreateHostBuilder(args).Build();
 
         var logger = host.Services.GetRequiredService<ILogger<Program>>();
         var client = host.Services.GetRequiredService<IDiscordClientService>();
@@ -38,7 +37,7 @@ internal class Program
     }
 
 
-    private static IHost CreateHostBuilder(string[] args)
+    private static IHostBuilder CreateHostBuilder(string[] args)
     {
         return Host.CreateDefaultBuilder(args)
             .ConfigureServices((
@@ -62,19 +61,14 @@ internal class Program
                     .AddJsonFile(
                         $"appsettings.{context.HostingEnvironment.EnvironmentName}.json",
                         true, true);
-            })
-            .Build();
+            });
     }
 
     private static IServiceCollection ConfigureServices(IServiceCollection services)
     {
         //TODO Add Data services and discord services
         return services
-            .AddSingleton<IDiscordClient, DiscordSocketClient>()
-            .AddSingleton<DiscordSocketClient>(provider =>
-                provider.GetRequiredService<IDiscordClient>() as DiscordSocketClient ??
-                throw new InvalidCastException(
-                    "Cannot cast IDiscordClient into DiscordSocketClient."))
+            .AddDatabase()
             .AddSingleton<IDiscordClientService, DiscordClientService>()
             .AddSingleton<ICommand, PingCommand>();
     }

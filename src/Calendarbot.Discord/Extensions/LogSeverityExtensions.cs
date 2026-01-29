@@ -1,8 +1,5 @@
 ﻿using Discord;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Calendarbot.Discord.Extensions;
 
@@ -25,4 +22,3 @@ public static class LogSeverityExtensions
         }
     }
 }
-

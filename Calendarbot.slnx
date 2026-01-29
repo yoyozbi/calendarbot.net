@@ -1,11 +1,13 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/Calendarbot.Core/Calendarbot.Core.csproj" Id="77801734-f5d4-43d0-8caf-d6fa83a86a1d" />
-    <Project Path="src/Calendarbot.Data/Calendarbot.Data.csproj" Id="43059838-5d87-465a-9a22-ca86df052ed3" />
-    <Project Path="src/Calendarbot.Discord/Calendarbot.Discord.csproj" Id="b2e9cc27-581b-49f4-b53e-c1fe229e4947" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/Calendarbot.Data.Tests/Calendarbot.Data.Tests.csproj" Id="8487d268-3145-493c-871e-7e6d87f1bedd" />
-    <Project Path="tests/Calendarbot.Discord.Tests/Calendarbot.Discord.Tests.csproj" Id="eaa95797-7dbd-4c2e-a37d-4c97eefa6997" />
-  </Folder>
+    <Folder Name="/src/">
+        <Project Path="src/Calendarbot.Core/Calendarbot.Core.csproj" Id="77801734-f5d4-43d0-8caf-d6fa83a86a1d"/>
+        <Project Path="src/Calendarbot.Data/Calendarbot.Data.csproj" Id="43059838-5d87-465a-9a22-ca86df052ed3"/>
+        <Project Path="src/Calendarbot.Discord/Calendarbot.Discord.csproj" Id="b2e9cc27-581b-49f4-b53e-c1fe229e4947"/>
+    </Folder>
+    <Folder Name="/tests/">
+        <Project Path="tests/Calendarbot.Data.Tests/Calendarbot.Data.Tests.csproj"
+                 Id="8487d268-3145-493c-871e-7e6d87f1bedd"/>
+        <Project Path="tests/Calendarbot.Discord.Tests/Calendarbot.Discord.Tests.csproj"
+                 Id="eaa95797-7dbd-4c2e-a37d-4c97eefa6997"/>
+    </Folder>
 </Solution>

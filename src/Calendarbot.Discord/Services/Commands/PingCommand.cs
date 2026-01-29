@@ -1,23 +1,22 @@
 ﻿using Discord;
 using Discord.WebSocket;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Calendarbot.Discord.Services.Commands;
 
 internal class PingCommand : ICommand
 {
     private readonly ILogger<PingCommand> _logger;
-    private readonly DiscordSocketClient _client;
+    private readonly IServiceProvider _serviceProvider;
 
     public PingCommand(
         ILogger<PingCommand> logger,
-        DiscordSocketClient client)
+        IServiceProvider serviceProvider)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _client = client ?? throw new ArgumentNullException(nameof(client));
+        _serviceProvider = serviceProvider ??
+                           throw new ArgumentNullException(nameof(serviceProvider));
 
         Command = new SlashCommandBuilder().WithName("ping")
             .WithDescription("Test your latency between you and the bot")
@@ -28,7 +27,8 @@ internal class PingCommand : ICommand
 
     public async Task ExecuteAsync(SocketSlashCommand command)
     {
-        var latency = _client.Latency;
+        var client = _serviceProvider.GetRequiredService<IDiscordClientService>();
+        var latency = client.CurrentLatency;
 
         await command.RespondAsync($"Pong in {latency}ms !");
     }
